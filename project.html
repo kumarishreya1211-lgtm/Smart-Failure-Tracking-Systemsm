@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Failure Tracking System</title>
+
+<style>
+body{
+font-family:Arial;
+background:#eef2ff;
+padding:30px;
+}
+
+.container{
+background:white;
+width:75%;
+margin:auto;
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 15px gray;
+}
+
+h1,h2,h3{
+text-align:center;
+}
+
+input,select,textarea{
+width:90%;
+padding:12px;
+margin:10px 0;
+}
+
+button{
+background:linear-gradient(to right,#87CEEB,#90EE90);
+color:white;
+padding:12px 20px;
+border:none;
+border-radius:8px;
+}
+
+.card{
+border:1px solid gray;
+padding:15px;
+margin-top:20px;
+border-radius:12px;
+background:#f9f9ff;
+}
+</style>
+
+</head>
+<script>
+function showMessage(){
+alert("Failure logged Successfully!");
+}
+</script>
+<body>
+
+<div class="container">
+
+<div style="background:linear-gradient(to right,#B0E0E6,#98FB98);color:white;padding:20px;border-radius:20px;">
+
+<h1>Smart Failure Tracking System</h1>
+
+<p>Infrastructure Issues & Emergency Response</p>
+
+<p>● Campus &nbsp;&nbsp; ● System Online</p>
+
+</div>
+
+
+
+
+<div style="margin-top:30px;">
+
+<button onclick="nextPage(1)">Dashboard</button>
+
+<button onclick="nextPage(2)">Report Issue</button>
+
+<button onclick="nextPage(3)">Failure Records</button>
+</div>
+
+
+<h1>Smart Failure Tracking and Documentation System</h1>
+
+<div id="page1">
+
+<h2 style="margin-top:40px;margin-bottom:30px;">
+Dashboard
+</h2>
+
+<div style="display:flex;gap:20px;flex-wrap:wrap;">
+<a href="issues.html" style="text-decoration:none;color:black;">
+<div class="card" style="width:220px;border-left:6px solid blue;">
+<h3>Total Issues</h3>
+<h1>127</h1>
+<p>All incidents</p>
+</div>
+</a>
+
+<div class="card" style="width:220px;border-left:6px solid red;">
+<a href="risk.html">
+<h3>High Risk Areas</h3>
+<h1>5</h1>
+<p>Locations at risk</p>
+</div>
+</a>
+
+<div class="card" style="width:220px;border-left:6px solid green;">
+<a href="resolved.html">
+<h3>Resolved Issues</h3>
+<h1>89</h1>
+<p>Successfully fixed</p>
+</div>
+</a>
+
+<div class="card" style="width:220px;border-left:6px solid purple;">
+<a href="logs.html">
+<h3>Developer Logs</h3>
+<h1>42</h1>
+<p>Failure records</p>
+</div>
+</a>
+
+</div>
+
+<div class="card">
+<p>Total Failures: 25</p>
+<p>Resolved: 18</p>
+<p>Open Issues: 7</p>
+</div>
+<button onclick="nextPage(2)">Next</button>
+
+</div>
+<div id="page2" style="display:none;">
+<h2>Report New Failure</h2>
+
+<input type="text" placeholder="What broke?">
+
+<input type="text" placeholder="Why it broke?">
+
+<textarea placeholder="How it was fixed?"></textarea>
+
+<input type="text" placeholder="Developer Name">
+
+<select>
+<option>Priority Low</option>
+<option>Priority Medium</option>
+<option>Priority High</option>
+</select>
+
+<select>
+<option>Status Open</option>
+<option>Status In Progress</option>
+<option>Status Resolved</option>
+</select>
+
+<select>
+<option>Network Issue</option>
+<option>Database Issue</option>
+<option>UI Bug</option>
+<option>Security Issue</option>
+</select>
+
+<input type="date">
+
+<label>Upload Screenshot</label>
+<input type="file">
+<button onclick="showMessage()">Submit Failure</button>
+<button onclick="nextPage(1)">Back</button>
+
+<button onclick="nextPage(3)">Next</button>
+
+</div>
+<div id="page3" style="display:none;">
+<h2>Search Failures</h2>
+<input type="text" id="searchBox"
+placeholder="Search old failures..."
+onkeyup="searchFailures()">
+
+
+<h2>Critical Alert</h2>
+
+<div class="card">
+<h3>Server Failure Detected</h3>
+<p>Immediate action required.</p>
+</div>
+
+<h2>Failure Analytics</h2>
+<div class="card">
+<p>UI Bugs : 40%</p>
+<p>Network Issues : 35%</p>
+<p>Database Issues : 25%</p>
+</div>
+<button onclick="nextPage(2)">Back</button>
+
+<button onclick="nextPage(4)">Next</button>
+<div id="page4" style="display:none;">
+<h2>Developer Team</h2>
+<div class="card">
+<p>Meenu — Frontend Developer</p>
+<p>Aman — Backend Developer</p>
+<p>Riya — Testing Engineer</p>
+</div>
+<button onclick="nextPage(3)">Back</button>
+<button onclick="nextPage(5)">Next</button>
+<button onclick="showRecords()">Next</button>
+</div>
+<div id="page5" style="display:none;">
+<h2>Recent Activity</h2>
+<div class="card">
+<p>10:30 AM - Server issue reported</p>
+<p>11:00 AM - Bug fixed</p>
+<p>11:30 AM - System updated</p>
+</div>
+<button onclick="nextPage(4)">Back</button>
+<button onclick="showRecords()">Next</button>
+
+</div>
+
+<h2>Crowd Reports</h2>
+</div>
+<div class="card">
+<p>Issue Reported By: 12 Users</p>
+<p>Similar Reports Grouped: Yes</p>
+<p>Risk Level: High</p>
+</div>
+
+
+</div>
+<div id="page6" style="display:none;">
+<div id="recordsBox" style="border:5px solid red;">
+<h2>Failure Records</h2>
+</div>
+<div class="card">
+<h3>Failure #101</h3>
+<din class="card">
+<h3>Failure #102</h3>
+</div>
+</div>
+<p><b>What Broke:</b> Login Page</p>
+<p><b>Why:</b> Code Bug</p>
+<p><b>Fixed:</b> Updated script</p>
+<p><b>Developer:</b> Meenu</p>
+<p><b>Priority:</b> High</p>
+<p><b>Status:</b> Resolved</p>
+<p><b>Category:</b> UI Bug</p>
+</div>
+
+
+<div class="card">
+<h3>Failure #102</h3>
+<p><b>What Broke:</b> Server Down</p>
+<p><b>Why:</b> Network Failure</p>
+<p><b>Fixed:</b> Restarted Server</p>
+<p><b>Priority:</b> Medium</p>
+<p><b>Status:</b> In Progress</p>
+<p><b>Category:</b> Network Issue</p>
+</div>
+
+</div>
+<script>
+let count = localStorage.getItem("count") || 103;
+
+/* old saved records show karo */
+window.onload=function(){
+let saved=JSON.parse(localStorage.getItem("failures")) || [];
+saved.forEach(function(item){
+addCard(item.id,item.issue,item.status,item.date);
+});
+};
+
+function addCard(id,issue,status,date){
+
+let box=document.createElement("div");
+box.className="card";
+
+box.innerHTML=
+"<h3>Failure #"+id+"</h3>"+
+"<p><b>What Broke:</b> "+issue+"</p>"+
+"<p><b>Status:</b> "+status+"</p>"+
+"<p><b>Date:</b> "+date+"</p>";
+
+document.getElementById("recordsBox").appendChild(box);
+}
+
+function showMessage(){
+
+count++;
+localStorage.setItem("count",count);
+
+let today=new Date().toLocaleDateString();
+
+let issue="User Submitted Issue";
+
+addCard(count,issue,"Open",today);
+
+/* save permanently */
+let saved=JSON.parse(localStorage.getItem("failures")) || [];
+
+saved.push({
+id:count,
+issue:issue,
+status:"Open",
+date:today
+});
+
+localStorage.setItem("failures",JSON.stringify(saved));
+
+alert("Failure Saved Permanently!");
+
+}
+</script>
+<script>
+
+function searchFailures(){
+
+let input=
+document.getElementById("searchBox").value.toLowerCase();
+
+let cards=
+document.getElementsByClassName("card");
+
+for(let i=0;i<cards.length;i++){
+
+if(cards[i].innerText.toLowerCase().includes(input)){
+cards[i].style.display="block";
+}
+else{
+cards[i].style.display="none";
+}
+
+}
+
+}
+
+</script>
+<script>
+function nextPage(num){
+
+document.getElementById("page1").style.display="none";
+document.getElementById("page2").style.display="none";
+document.getElementById("page3").style.display="none";
+document.getElementById("page4").style.display="none";
+document.getElementById("page5").style.display="none";
+document.getElementById("page6").style.display="none";
+document.getElementById("page6").style.display="none";
+document.getElementById("page"+num).style.display="block";
+
+}
+</script>
+
+<script>
+function showRecords(){
+document.getElementById("recordsBox").style.display="block";
+}
+</script>
+</body>
+</html>

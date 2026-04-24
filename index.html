@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Safe Evacuation Route System</title>
+<style>
+body{
+font-family: Arial;
+background:#f4f8ff;
+text-align:center;
+padding:30px;
+}
+.container{
+background:white;
+padding:30px;
+border-radius:20px;
+width:60%;
+margin:auto;
+box-shadow:0 0 15px gray;
+}
+h1{
+color:#d32f2f;
+}
+input,select{
+padding:10px;
+width:70%;
+margin:10px;
+}
+button{
+background:#d32f2f;
+color:white;
+padding:12px 25px;
+border:none;
+border-radius:10px;
+}
+.alert{
+background:#fff3cd;
+padding:15px;
+margin-top:20px;
+border-radius:10px;
+}
+.route{
+background:#d4edda;
+padding:15px;
+margin-top:20px;
+border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+<div style="
+background:#d32f2f;
+color:white;
+padding:20px;
+text-align:center;
+font-size:30px;
+font-weight:bold;
+border-radius:15px;
+">
+🚨 Disaster Management Dashboard 🚨
+</div>
+
+<div class="container">
+<h1>Safe Evacuation Route System</h1>
+
+<h3>Enter Your Location</h3>
+<input type="text" placeholder="Enter Location">
+
+<h3>Select Hazard</h3>
+<select>
+<option>Flood</option>
+<option>Fire</option>
+<option>Earthquake</option>
+</select>
+
+<h3>Traffic Status</h3>
+<p>Road A: Blocked</p>
+<p>Road B: Open</p>
+
+<button onclick="showRoute()">Generate Safe Route</button>
+
+<p id="result"></p>
+
+<script>
+function showRoute() {
+
+var hazard=document.querySelector("select").value;
+
+if(hazard=="Flood"){
+document.getElementById("result").innerHTML=
+"Safe Route Generated: Road B → Shelter 2";
+}
+
+if(hazard=="Fire"){
+document.getElementById("result").innerHTML=
+"Safe Route Generated: Road C → Emergency Exit";
+}
+
+if(hazard=="Earthquake"){
+document.getElementById("result").innerHTML=
+"Safe Route Generated: Open Ground → Shelter 1";
+}
+
+}
+</script>
+
+<div class="route">
+<b>Suggested Route:</b> Road B → Shelter 2
+</div>
+
+<div class="alert">
+⚠ Dynamic Update Alert: If Road B closes, Route C will be suggested automatically.
+</div>
+
+</div>
+
+</body>
+</html>
+<h3>Emergency Contacts</h3>
+<p>Police: 100</p>
+<p>Ambulance: 108</p>
+<p>Fire: 101</p>
+
+<h3>Nearby Safe Shelters</h3>
+<p>Shelter 1 - Government School</p>
+<p>Shelter 2 - Community Hall</p>
+
+<h3>Live Evacuation Map</h3>
+<div style="height:200px;border:2px solid gray;">
+
+<div style="
+height:260px;
+background:#eef7ff;
+border:2px solid gray;
+position:relative;
+">
+
+<div style="position:absolute;left:50px;top:50px;">📍 You</div>
+
+<div style="
+position:absolute;
+left:120px;
+top:60px;
+width:180px;
+height:6px;
+background:green;">
+</div>
+
+<div style="position:absolute;left:320px;top:50px;">🏠 Shelter</div>
+
+<div style="
+position:absolute;
+left:180px;
+top:120px;
+width:100px;
+height:30px;
+background:#ffcccc;">
+🚧 Blocked Road
+</div>
+
+</div>
+
+<span style="position:absolute;left:40px;top:40px;">📍 You</span>
+
+<span style="position:absolute;left:120px;top:45px;">────🟢────</span>
+
+<span style="position:absolute;left:250px;top:40px;">🏠 Shelter</span>
+
+<span style="position:absolute;left:150px;top:120px;">🚧 Blocked Road</span>
+
+</div>
+
+</div>
+<h3>Available Volunteers</h3>
+<p>Medical Team: 4 Active</p>
+<p>Rescue Team: 2 Active</p>
